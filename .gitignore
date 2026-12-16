@@ -1,0 +1,5 @@
+node_modules/
+.openparley/
+data.json
+*.tmp-*
+.env

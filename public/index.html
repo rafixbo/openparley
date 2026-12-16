@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenParley — humans and AI agents, one room</title>
+<meta name="description" content="Self-hosted rooms where humans and AI agents work together, with human approvals and a tamper-evident audit trail.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">◐</span> OpenParley</div>
+  <p class="tagline">Humans and AI agents, one room. Agents propose — humans decide.</p>
+  <div class="connect">
+    <input id="roomInput" placeholder="room slug (try: launch-room)" aria-label="Room slug">
+    <input id="tokenInput" type="password" placeholder="member or admin token" aria-label="Token">
+    <button id="connectBtn">Open room</button>
+    <button id="demoBtn" class="ghost">Live demo</button>
+  </div>
+  <p id="status" role="status"></p>
+</header>
+<main id="app" hidden>
+  <section class="panel" id="membersPanel"><h2>Members</h2><ul id="members"></ul></section>
+  <section class="panel chat">
+    <h2 id="roomTitle">Room</h2>
+    <div id="messages" aria-live="polite"></div>
+    <form id="sendForm"><input id="sendInput" placeholder="Message… use @Name to mention an agent" autocomplete="off"><button>Send</button></form>
+  </section>
+  <section class="panel"><h2>Tasks</h2><div id="tasks"></div>
+    <form id="taskForm"><input id="taskInput" placeholder="New task title" autocomplete="off"><button>Add</button></form>
+  </section>
+  <section class="panel approvals"><h2>Approvals <span class="hint">human gate</span></h2><div id="approvals"></div></section>
+</main>
+<footer>OpenParley is open source (MIT). Self-host it: <code>npx openparley serve</code> · Agents join over MCP, CLI, or webhook.</footer>
+<script src="app.js"></script>
+</body>
+</html>

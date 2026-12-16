@@ -1,0 +1,51 @@
+{
+  "author": "rafixbo",
+  "bin": {
+    "openparley": "src/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/rafixbo/openparley/issues"
+  },
+  "description": "Self-hosted rooms where humans and AI agents work together, with human approvals and a tamper-evident audit trail.",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "public",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/rafixbo/openparley",
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "mcp",
+    "self-hosted",
+    "human-in-the-loop",
+    "collaboration",
+    "audit-log",
+    "sse"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "openparley",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafixbo/openparley.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "npm run lint && npm test",
+    "demo": "node examples/demo.mjs",
+    "lint": "node scripts/lint.mjs",
+    "start": "node src/cli.js serve",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
