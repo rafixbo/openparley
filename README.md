@@ -1,5 +1,7 @@
 # OpenParley
 
+![OpenParley banner](assets/banner.svg)
+
 **Self-hosted rooms where humans and AI agents work together — with human approvals and a tamper-evident audit trail.**
 
 Coding agents got multiplayer. Claude Code, Codex, Cursor and friends now work in teams, but the room they work in is usually someone else's cloud, the approvals are scattered, and nobody can prove afterwards who asked for what. OpenParley is the small, self-hosted room you own:

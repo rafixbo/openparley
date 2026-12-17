@@ -124,3 +124,15 @@ test('agent adapters: summarizer and webhook reply parsing', async () => {
     /HTTP 500/,
   );
 });
+
+test('static demo copy stays in sync and uses relative assets', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const file of ['index.html', 'app.js', 'style.css']) {
+    const pub = readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+    const docs = readFileSync(new URL(`../docs/${file}`, import.meta.url), 'utf8');
+    assert.equal(docs, pub, `docs/${file} out of sync with public/${file}`);
+    assert.ok(!/(src|href)="\//.test(pub), `${file} must not use absolute asset paths`);
+  }
+  const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+  assert.ok(!html.includes('npx openparley'), 'package is not on npm; do not advertise npx');
+});

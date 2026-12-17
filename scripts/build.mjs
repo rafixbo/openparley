@@ -5,7 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 const required = [
   'package.json', 'README.md', 'LICENSE', 'src/cli.js', 'src/core.js',
   'src/server.js', 'src/mcp.js', 'src/agents.js', 'public/index.html',
-  'public/app.js', 'public/style.css',
+  'public/app.js', 'public/style.css', 'assets/logo.svg',
+  'assets/banner.svg', 'assets/social-preview.png', 'docs/index.html',
 ];
 const missing = required.filter((file) => !existsSync(file));
 if (missing.length) {

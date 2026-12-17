@@ -85,12 +85,17 @@ function demoReply(text) {
   }, 600);
 }
 
-$('demoBtn').onclick = () => {
+function startDemo() {
   api = null;
   state = DEMO();
   $('status').textContent = 'Demo room (in-browser). Mention @Planner, move a task, or decide the approval.';
   render();
-};
+}
+$('demoBtn').onclick = startDemo;
+// On the static GitHub Pages copy there is no API server behind the
+// connect form, so open the simulated room immediately instead of
+// leaving visitors on a dead-end token prompt.
+if (location.hostname.endsWith('.github.io')) startDemo();
 $('connectBtn').onclick = async () => {
   api = { room: $('roomInput').value.trim(), token: $('tokenInput').value.trim() };
   if (!api.room) { $('status').textContent = 'Enter a room slug first.'; return; }
